@@ -1,0 +1,16 @@
+{
+  "name": "secureboard-devsecops",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A security-first task management workspace with built-in web application protections.",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test",
+    "check": "node --check src/server.js && node --check src/security.js && node --check public/app.js"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

@@ -1,0 +1,23 @@
+name: Authorized ZAP baseline scan
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_url:
+        description: 'A SecureBoard staging URL you own or are authorized to test'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  zap-baseline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: zaproxy/action-baseline@v0.14.0
+        with:
+          target: ${{ inputs.target_url }}
+          fail_action: false
+          allow_issue_writing: false

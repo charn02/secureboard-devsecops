@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="SecureBoard — a security-first task management workspace.">
+    <title>SecureBoard | Security-first task board</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header>
+        <div><p class="eyebrow">SECURITY-FIRST WORKSPACE</p><h1>SecureBoard</h1></div>
+        <div class="header-actions"><button id="admin-toggle" class="ghost hidden">Admin console</button><button id="logout" class="ghost hidden">Sign out</button></div>
+      </header>
+      <section id="notice" class="notice" aria-live="polite"></section>
+      <section id="auth" class="grid auth-grid">
+        <article><h2>Build security in, not on later.</h2><p>A hardened task board with session protection, CSRF defence, input validation, rate limiting and audit logging.</p><ul><li>HTTP-only, SameSite session cookies</li><li>Per-session CSRF tokens</li><li>Strict security headers and CSP</li><li>Server-side validation and owned-resource checks</li></ul></article>
+        <form id="login-form" class="card"><h2>Sign in</h2><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><button>Sign in</button><p class="small">New here? Create an account below.</p></form>
+        <form id="register-form" class="card"><h2>Create account</h2><label>Name<input name="name" autocomplete="name" maxlength="50" required></label><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Password<input name="password" type="password" autocomplete="new-password" minlength="12" required></label><button>Create secure account</button></form>
+      </section>
+      <section id="board" class="hidden">
+        <div class="board-heading"><div><p class="eyebrow">PERSONAL WORKSPACE</p><h2 id="welcome">Your board</h2></div><button id="new-task">Add task</button></div>
+        <form id="task-form" class="card hidden"><h3>New task</h3><label>Title<input name="title" maxlength="120" required></label><label>Description<textarea name="description" maxlength="500"></textarea></label><div class="two"><label>Priority<select name="priority"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select></label><label>Status<select name="status"><option value="todo">To do</option><option value="in_progress">In progress</option><option value="done">Done</option></select></label></div><button>Create task</button></form>
+        <div id="columns" class="columns"></div>
+      </section>
+      <section id="admin" class="admin-panel hidden" aria-labelledby="admin-title">
+        <div class="board-heading"><div><p class="eyebrow">ADMINISTRATION</p><h2 id="admin-title">Security operations console</h2></div><span class="admin-badge">Restricted</span></div>
+        <div class="metrics" aria-label="Workspace metrics"><article class="metric"><span>Total users</span><strong id="metric-users">—</strong></article><article class="metric"><span>Total tasks</span><strong id="metric-tasks">—</strong></article><article class="metric"><span>Audit events</span><strong id="metric-audit">—</strong></article></div>
+        <div class="admin-grid"><article class="card"><h3>Recent security activity</h3><div id="audit-events" class="activity-list"></div></article><article class="card"><h3>User directory</h3><div class="table-wrap"><table><thead><tr><th>Member</th><th>Role</th><th>Tasks</th><th>Joined</th></tr></thead><tbody id="user-directory"></tbody></table></div></article></div>
+      </section>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
